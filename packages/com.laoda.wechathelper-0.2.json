@@ -1,0 +1,40 @@
+{
+ "id": "com.laoda.wechathelper",
+ "name": "微信常用功能",
+ "version": "0.2",
+ "author": "神话",
+ "description": "密友隐藏、防撤回、发现页净化（试验版，需真机验证）",
+ "prefs": [
+  {
+   "key": "miYou",
+   "title": "开启密友",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "miYouList",
+   "title": "密友名单（昵称，逗号分隔）",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "miYouPassword",
+   "title": "解锁密码（首页搜索框输入）",
+   "kind": "text",
+   "default": ""
+  },
+  {
+   "key": "antiRevoke",
+   "title": "消息防撤回",
+   "kind": "switch",
+   "default": true
+  },
+  {
+   "key": "cleanDiscover",
+   "title": "发现页净化",
+   "kind": "switch",
+   "default": true
+  }
+ ],
+ "script": "// 微信常用功能 jinsb JS 版 v0.2（试验版：类名需真机日志验证后修正）\nlog(\"WeChatHelper loaded\", device.model, device.system);\nlet unlocked = false;\nconst miYouNames = () => String(pref(\"miYouList\") || \"\").split(/[,，]/).map(s => s.trim()).filter(Boolean);\n\n// 密友：会话/通讯录列表里隐藏名单内昵称的行；首页搜索框输入解锁密码临时显示\nif (pref(\"miYou\")) {\n  hook(\"UITableViewCell\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    if (unlocked) return;\n    try {\n      const label = self.textLabel && self.textLabel();\n      const text = label && label.text && String(label.text());\n      if (text && miYouNames().indexOf(text) >= 0) self.setHidden_(1);\n    } catch (e) {}\n  });\n  hook(\"UISearchBar\", \"setText:\", (self, orig, text) => {\n    const pw = String(pref(\"miYouPassword\") || \"\");\n    if (pw && String(text) === pw) { unlocked = true; log(\"密友已解锁\"); }\n    orig(text);\n  });\n}\n\n// 防撤回\nif (pref(\"antiRevoke\")) {\n  try { hook(\"CMessageMgr\", \"onRevokeMsg:\", (self, orig, msg) => { log(\"blocked revoke\"); }); }\n  catch (e) { log(\"antiRevoke hook failed\", e); }\n}\n\n// 发现页净化\nif (pref(\"cleanDiscover\")) {\n  const hide = [\"视频号\",\"直播\",\"看一看\",\"搜一搜\",\"附近\",\"购物\",\"游戏\"];\n  hook(\"UITableViewCell\", \"layoutSubviews\", (self, orig) => {\n    orig();\n    try {\n      const label = self.textLabel && self.textLabel();\n      const text = label && label.text && String(label.text());\n      if (text && hide.indexOf(text) >= 0) self.setHidden_(1);\n    } catch (e) {}\n  });\n}\n"
+}
