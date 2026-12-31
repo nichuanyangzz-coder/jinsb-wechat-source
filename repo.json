@@ -1,0 +1,15 @@
+{
+ "name": "老大微信助手",
+ "description": "jinsb 微信常用功能插件（JS版）",
+ "packages": [
+  {
+   "id": "com.laoda.wechathelper",
+   "name": "微信常用功能",
+   "version": "0.2",
+   "author": "神话",
+   "description": "密友隐藏、防撤回、发现页净化（试验版，需真机验证）",
+   "file": "packages/com.laoda.wechathelper-0.2.json",
+   "sha256": "d5c20ad679cf9612e1cb6c22e1cf50d848e21a3088548e5d0f901802984b0d56"
+  }
+ ]
+}
