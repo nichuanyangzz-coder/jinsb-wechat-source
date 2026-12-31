@@ -5,11 +5,11 @@
   {
    "id": "com.laoda.wechathelper",
    "name": "微信常用功能",
-   "version": "1.2",
+   "version": "1.3",
    "author": "神话",
    "description": "密友隐藏、防撤回、发现页净化（试验版，需真机验证）",
-   "file": "packages/com.laoda.wechathelper-1.2.json",
-   "sha256": "7110df25e534d74398eb911d078b539f5c7919d996cfface5db763f416cb5efd",
+   "file": "packages/com.laoda.wechathelper-1.3.json",
+   "sha256": "782b1bf922590d8a72376425470a2ee51107404fae2327d224970ee3df434fda",
    "app": "com.tencent.xin",
    "section": "Apps"
   }
